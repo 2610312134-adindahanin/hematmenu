@@ -1,0 +1,8 @@
+<%- include('layout', {title:'Beranda | HematMenu', body:`
+<section class="hero"><div><span class="eyebrow">SMART DAILY MENU PLANNER</span><h1>Atur menu harian,<br><em>lebih terencana.</em></h1><p>Simulasikan kombinasi makanan berdasarkan target energi dan batas anggaran menggunakan algoritma Greedy.</p><a class="btn" href="/plans/new">Mulai susun menu →</a></div><div class="hero-card"><div class="plate">🥗</div><h3>Rencana yang lebih terukur</h3><p>Data menu · Estimasi energi · Estimasi biaya</p></div></section>
+<section class="stats"><div class="stat"><b>${foodCount}</b><span>Data makanan</span></div><div class="stat"><b>${recent.length}</b><span>Simulasi terbaru</span></div><div class="stat"><b>Greedy</b><span>Metode algoritma</span></div></section>
+<section><div class="section-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h2>Simulasi terbaru</h2></div><a href="/plans">Lihat semua →</a></div>
+${recent.length ? `<div class="cards">${recent.map(p=>`<a class="plan-card" href="/plans/${p.id}"><span class="tag">${p.status}</span><h3>${p.name}</h3><p>Target: ${Math.round(p.targetCalories)} kkal</p><strong>${Number(p.actualCost).toLocaleString('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0})}</strong></a>`).join('')}</div>` : '<p class="empty">Belum ada simulasi. Buat rencana menu pertamamu.</p>'}
+</section>
+<section class="notice"><b>Catatan penggunaan</b><p>HematMenu adalah proyek pembelajaran algoritma, bukan alat diagnosis atau konsultasi gizi. Kebutuhan energi berbeda-beda menurut usia, aktivitas, pertumbuhan, dan kondisi individu. Gunakan target energi yang telah ditentukan oleh orang tua/wali atau tenaga kesehatan; jangan memakai aplikasi ini untuk membatasi makan atau menurunkan berat badan.</p></section>
+`}) %>

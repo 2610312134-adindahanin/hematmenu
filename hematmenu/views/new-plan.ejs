@@ -1,0 +1,15 @@
+<%- include('layout',{title:'Buat Menu | HematMenu',body:`
+<div class="page-head"><span class="eyebrow">MENU OPTIMIZER</span><h1>Buat rencana menu</h1><p>Masukkan parameter simulasi untuk mencari kombinasi menu dari data yang tersedia.</p></div>
+${error?`<div class="alert">${error}</div>`:''}
+<form class="form-panel" method="POST" action="/plans">
+<label>Nama rencana<input name="name" required maxlength="100" value="${values.name||''}" placeholder="Contoh: Menu simulasi hari Senin"></label>
+<div class="form-grid">
+<label>Target energi (kkal/hari)<input type="number" name="targetCalories" min="500" max="5000" step="50" required value="${values.targetCalories||2000}"><small>Masukkan target untuk simulasi tugas, bukan rekomendasi kebutuhan pribadi.</small></label>
+<label>Anggaran (Rp/hari)<input type="number" name="budget" min="1000" step="500" required value="${values.budget||30000}"></label>
+<label>Jumlah waktu makan<input type="number" name="mealsPerDay" min="1" max="6" value="${values.mealsPerDay||3}"></label>
+<label>Toleransi target (%)<input type="number" name="tolerancePercent" min="0" max="30" value="${values.tolerancePercent||10}"><small>Batas selisih yang diizinkan dari target.</small></label>
+</div>
+<div class="notice compact"><b>Data makanan tersedia: ${foods.length} item.</b><p>Algoritma hanya menggunakan makanan aktif di menu Data Makanan. Nilai kalori dan harga merupakan data contoh untuk simulasi dan dapat berbeda dari kondisi nyata.</p></div>
+<button class="btn" type="submit">Hitung kombinasi menu →</button>
+</form>
+`}) %>

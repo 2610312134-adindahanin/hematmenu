@@ -1,0 +1,4 @@
+<%- include('layout',{title:'Ubah Rencana | HematMenu',body:`
+<div class="page-head"><span class="eyebrow">EDIT PLAN</span><h1>Ubah nama rencana</h1></div>
+<form class="form-panel" method="POST" action="/plans/${plan.id}?_method=PUT"><label>Nama rencana<input name="name" required maxlength="100" value="${plan.name}"></label><button class="btn">Simpan perubahan</button><a class="btn secondary" href="/plans/${plan.id}">Batal</a></form>
+`}) %>

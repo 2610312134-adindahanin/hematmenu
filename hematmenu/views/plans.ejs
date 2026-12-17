@@ -1,0 +1,6 @@
+<%- include('layout',{title:'Riwayat | HematMenu',body:`
+<div class="page-head"><span class="eyebrow">SAVED SIMULATIONS</span><h1>Riwayat rencana</h1><p>Semua simulasi tersimpan di database lokal.</p></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Target energi</th><th>Energi hasil</th><th>Biaya</th><th>Status</th><th></th></tr></thead><tbody>
+${plans.map(p=>`<tr><td><b>${p.name}</b><small>${new Date(p.createdAt).toLocaleString('id-ID')}</small></td><td>${Math.round(p.targetCalories)} kkal</td><td>${Math.round(p.actualCalories)} kkal</td><td>${Number(p.actualCost).toLocaleString('id-ID')}</td><td>${p.status}</td><td><a href="/plans/${p.id}">Detail →</a></td></tr>`).join('')}
+</tbody></table></div>${!plans.length?'<p class="empty">Belum ada data.</p>':''}</div>
+`}) %>
